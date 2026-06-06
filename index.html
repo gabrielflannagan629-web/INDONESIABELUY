@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Game Anda</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="top-online">
+      <div class="online-item">
+        <span class="online-dot"></span>
+        <strong id="playingNow">2845</strong>
+        <span>sedang bermain</span>
+      </div>
+      <span class="divider"></span>
+      <div class="online-item">
+        <span class="online-green" id="wonLastHour">+123</span>
+        <span>menang dalam 1 jam terakhir</span>
+      </div>
+    </header>
+
+    <section class="ticker-wrap" aria-label="Kemenangan terbaru">
+      <div class="ticker" id="ticker"></div>
+
+    <section class="bonus-box">
+      <div class="gift">🎁</div>
+
+      <div class="bonus-text">
+        <small>KODE PROMO: LUCKY666W</small>
+        <strong>+500% & 500FS</strong>
+      </div>
+
+      <button class="info-btn" type="button" id="bonusInfoBtn" aria-label="Informasi bonus" onclick="openBonusToast()">i</button>
+
+      <div class="timer" id="timer">03:00</div>
+    </section>
+
+    <section class="content">
+      
+
+      <div class="games">
+        <article class="game-card">
+          <div class="game-badge">HOT</div>
+          <div class="game-window">
+            <video autoplay muted loop playsinline><source src="assets/game-1.mp4" type="video/mp4"></video> alt="Animasi Tappy Bird" />
+          </div>
+          <h2 class="game-name">TAPPY BIRD</h2>
+          <a class="play-btn" href="https://lksi.cc/c121cd84" target="_blank" rel="noopener">▶ Main</a>
+        </article>
+
+        <article class="game-card">
+          <div class="game-badge blue">BARU</div>
+          <div class="game-window">
+            <video autoplay muted loop playsinline><source src="assets/game-2.mp4" type="video/mp4"></video> alt="Animasi Tower Rush" />
+          </div>
+          <h2 class="game-name">TOWER RUSH</h2>
+          <a class="play-btn" href="https://lksi.cc/c121cd84" target="_blank" rel="noopener">▶ Main</a>
+        </article>
+
+        <article class="game-card">
+          <div class="game-badge purple">VIP</div>
+          <div class="game-window">
+            <video autoplay muted loop playsinline><source src="assets/game-3.mp4" type="video/mp4"></video> alt="Animasi Mines Hack" />
+          </div>
+          <h2 class="game-name">GURU MINES HACK</h2>
+          <a class="play-btn" href="https://lksi.cc/c121cd84" target="_blank" rel="noopener"><svg class="telegram-icon-color" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#29A9EA"/>
+              <path fill="#ffffff" d="M17.9 7.1 15.8 17c-.2.7-.6.9-1.1.6l-3.1-2.3-1.5 1.5c-.2.2-.3.3-.6.3l.2-3.2 5.8-5.2c.3-.2-.1-.4-.4-.2l-7.2 4.5-3.1-1c-.7-.2-.7-.7.1-1l12.2-4.7c.6-.2 1 .1.8.8z"/>
+            </svg><span>Gabung Sekarang</span></a>
+        </article>
+
+        <article class="game-card">
+          <div class="game-badge red">TOP</div>
+          <div class="game-window">
+            <video autoplay muted loop playsinline><source src="assets/game-4.mp4" type="video/mp4"></video> alt="Animasi Aviator Hack" />
+          </div>
+          <h2 class="game-name">GURU AVIATOR HACK</h2>
+          <a class="play-btn" href="https://lksi.cc/c121cd84" target="_blank" rel="noopener"><svg class="telegram-icon-color" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#29A9EA"/>
+              <path fill="#ffffff" d="M17.9 7.1 15.8 17c-.2.7-.6.9-1.1.6l-3.1-2.3-1.5 1.5c-.2.2-.3.3-.6.3l.2-3.2 5.8-5.2c.3-.2-.1-.4-.4-.2l-7.2 4.5-3.1-1c-.7-.2-.7-.7.1-1l12.2-4.7c.6-.2 1 .1.8.8z"/>
+            </svg><span>Gabung Sekarang</span></a>
+        </article>
+      </div>
+
+      
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</div>
+</div>
+</div>
+</div>
+  </div>
+
+
+  <div class="bonus-toast" id="bonusToast">
+    <button class="toast-close" type="button" onclick="closeBonusToast()" aria-label="Tutup">×</button>
+    <div class="toast-icon">🎁</div>
+    <div class="toast-content">
+      <h2 id="toastTitle">Klaim bonus Anda</h2>
+      <p id="toastText">Daftar sekarang dan dapatkan bonus 500% plus 500FS dengan kode promo ini.</p>
+      <div class="toast-code">
+        <span id="toastCodeLabel">Kode promo</span>
+        <div class="code-row">
+          <strong id="promoCode">CRYPTO</strong>
+          <button class="copy-btn" onclick="copyPromo()">Salin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fake-win-toast" id="fakeWinToast">
+    <div class="fake-win-flag" id="fakeWinFlag">🇺🇸</div>
+    <div class="fake-win-copy">
+      <small id="fakeWinId">ID: 482***</small>
+      <strong id="fakeWinAmount">MENANG BESAR +$347</strong>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const flags = ['🇺🇸','🇬🇧','🇮🇳','🇪🇸','🇫🇷','🇮🇹','🇺🇿','🇹🇯','🇦🇪','🇩🇪','🇧🇷','🇲🇽','🇮🇩'];
+
+      let audioUnlocked = false;
+      let audioCtx = null;
+
+      function rand(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function unlockAudio() {
+        if (audioUnlocked) return;
+        audioUnlocked = true;
+
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.value = 660;
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.12);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.13);
+        } catch (e) {
+          audioCtx = null;
+        }
+      }
+
+      function playJackpotSound() {
+        if (!audioUnlocked || !audioCtx) return;
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const gain = audioCtx.createGain();
+        gain.connect(audioCtx.destination);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+
+        notes.forEach(function (freq, index) {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + index * 0.09);
+          osc.connect(gain);
+          osc.start(now + index * 0.09);
+          osc.stop(now + index * 0.09 + 0.22);
+        });
+      }
+
+      function showJackpot() {
+        const toast = document.getElementById('fakeWinToast');
+        const flag = document.getElementById('fakeWinFlag');
+        const id = document.getElementById('fakeWinId');
+        const amount = document.getElementById('fakeWinAmount');
+
+        if (!toast || !flag || !id || !amount) return;
+
+        const win = rand(3000, 12000);
+
+        flag.textContent = flags[rand(0, flags.length - 1)];
+        id.textContent = 'ID: ' + rand(100, 999) + '***';
+        amount.textContent = 'JACKPOT +$' + win.toLocaleString('id-ID');
+
+        toast.classList.remove('is-visible');
+        void toast.offsetWidth;
+        toast.classList.add('jackpot');
+        toast.classList.add('is-visible');
+
+        playJackpotSound();
+
+        setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 4500);
+      }
+
+      function schedule() {
+        setTimeout(function () {
+          showJackpot();
+          schedule();
+        }, rand(20000, 35000));
+      }
+
+      document.addEventListener('click', unlockAudio, { once: true });
+      document.addEventListener('touchstart', unlockAudio, { once: true });
+
+      window.showJackpotNow = showJackpot;
+      window.unlockJackpotSound = unlockAudio;
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          setTimeout(showJackpot, 3000);
+          schedule();
+        });
+      } else {
+        setTimeout(showJackpot, 3000);
+        schedule();
+      }
+    })();
+  </script>
+
+</body>
+</html>
